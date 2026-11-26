@@ -183,7 +183,7 @@ themeButton.addEventListener('click', () => {
 /* ---------- Pointer effects (mouse devices only) ---------- */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   // Uses the separate `translate` property so :hover transforms keep working.
-  $$('.primary, .circle-link, .nav-cta').forEach(el => {
+  $$('.primary, .circle-link, .nav-cta, .footer-cta').forEach(el => {
     el.addEventListener('pointermove', event => {
       const box = el.getBoundingClientRect();
       const x = (event.clientX - box.left - box.width / 2) * 0.09;
@@ -197,6 +197,14 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     card.style.setProperty('--mx', `${event.clientX - box.left}px`);
     card.style.setProperty('--my', `${event.clientY - box.top}px`);
   }));
+  const footer = $('.site-footer');
+  footer?.addEventListener('pointermove', event => {
+    const bounds = footer.getBoundingClientRect();
+    footer.style.setProperty('--footer-x', `${event.clientX - bounds.left}px`);
+    footer.style.setProperty('--footer-y', `${event.clientY - bounds.top}px`);
+    footer.classList.add('is-pointer-active');
+  }, { passive: true });
+  footer?.addEventListener('pointerleave', () => footer.classList.remove('is-pointer-active'));
 }
 
 /* ---------- Footer year ---------- */

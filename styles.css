@@ -2760,8 +2760,8 @@ body.light .contact.section {
   transition: transform 0.8s cubic-bezier(.2, .8, .1, 1), opacity 0.8s ease;
 }
 .js .project:not(.built) .project-visual {
-  opacity: 0.65;
-  transform: translateY(20px) scale(.98);
+  opacity: 1;
+  transform: none;
 }
 .js .project.built .project-visual {
   opacity: 1;
@@ -2978,4 +2978,104 @@ body.intro-running { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .intro-sequence { display: none; }
   .js .project:not(.built) .project-visual { opacity: 1; transform: none; }
+}
+
+/* A memorable, animated closing scene; motion stays CSS-only and lightweight. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  width: min(1760px, calc(100% - clamp(36px, 6vw, 112px)));
+  margin: 76px auto 0;
+  padding: clamp(40px, 7vw, 98px) clamp(22px, 6vw, 88px) 25px;
+  border: 1px solid rgba(170, 145, 255, .2);
+  border-bottom: 0;
+  border-radius: 34px 34px 0 0;
+  background:
+    radial-gradient(ellipse at 78% 37%, rgba(124, 58, 237, .19), transparent 36%),
+    radial-gradient(ellipse at 12% 100%, rgba(47, 196, 204, .09), transparent 34%),
+    linear-gradient(145deg, rgba(31, 26, 54, .94), rgba(14, 15, 31, .98) 66%);
+}
+.site-footer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.035) 48%, transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+.site-footer::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--footer-x, 78%) var(--footer-y, 28%), rgba(171, 143, 255, .13), transparent 72%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.site-footer.is-pointer-active::after { opacity: 1; }
+.footer-scene { position: absolute; z-index: 0; top: -110px; right: -30px; width: min(48vw, 590px); aspect-ratio: 1; pointer-events: none; }
+.footer-orbit { position: absolute; inset: 12%; border: 1px solid rgba(164, 136, 255, .22); border-radius: 50%; animation: footer-orbit 22s linear infinite; }
+.orbit-b { inset: 23%; border-color: rgba(100, 229, 230, .23); animation-duration: 16s; animation-direction: reverse; }
+.orbit-c { inset: 34%; border-style: dashed; border-color: rgba(255, 255, 255, .2); animation-duration: 30s; }
+.footer-star { position: absolute; top: 42%; left: 42%; display: grid; width: 16%; aspect-ratio: 1; place-items: center; border-radius: 50%; color: #f8e8ff; font-size: clamp(42px, 6vw, 82px); text-shadow: 0 0 18px rgba(184, 148, 255, .9), 0 0 58px rgba(124, 58, 237, .8); animation: footer-pulse 3.8s ease-in-out infinite; }
+.footer-spark { position: absolute; color: #85eff0; text-shadow: 0 0 18px rgba(113, 229, 229, .9); animation: footer-float 4s ease-in-out infinite; }
+.spark-a { top: 22%; right: 22%; font-size: 24px; }
+.spark-b { bottom: 22%; left: 21%; font-size: 48px; animation-delay: -2s; }
+.footer-main { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; min-height: 300px; padding-bottom: clamp(40px, 6vw, 76px); }
+.footer-heading { max-width: min(920px, 72%); }
+.footer-heading .section-label { margin: 0 0 22px; color: #a99ae8; }
+.footer-heading h2 { margin: 0; color: var(--white); font-size: clamp(58px, 6.2vw, 94px); line-height: .98; letter-spacing: -.065em; }
+.footer-heading h2 em { color: #bba5ff; font-style: normal; }
+.footer-note { max-width: 430px; margin: 27px 0 0; color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; }
+.footer-cta { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 27px; overflow: hidden; padding: 19px 21px 19px 25px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(124, 58, 237, .23); color: var(--white); font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 10px 40px rgba(9, 8, 22, .16); transition: transform .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.footer-cta b { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--gold); color: #19142a; font-size: 20px; transition: transform .3s ease; }
+.footer-cta:hover { transform: translateY(-5px); border-color: #bba5ff; background: rgba(124, 58, 237, .42); box-shadow: 0 16px 50px rgba(124, 58, 237, .25); }
+.footer-cta:hover b { transform: rotate(45deg); }
+.footer-ribbon { position: relative; z-index: 1; left: 50%; width: calc(100% + clamp(44px, 12vw, 176px)); margin: 0 0 30px; padding: 15px 0; overflow: hidden; transform: translateX(-50%); border-block: 1px solid rgba(255,255,255,.12); background: linear-gradient(90deg, rgba(124,58,237,.35), rgba(80,64,150,.38), rgba(48,179,190,.19)); }
+.footer-ribbon > div { display: flex; width: max-content; align-items: center; gap: 28px; animation: footer-marquee 30s linear infinite; color: rgba(250,248,255,.84); font: 500 11px/1 'DM Mono', monospace; letter-spacing: .16em; white-space: nowrap; }
+.footer-ribbon i { color: #8ce9e6; font-size: 16px; font-style: normal; }
+.site-footer:hover .footer-ribbon > div { animation-duration: 19s; }
+.footer-bottom { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); color: var(--muted); font-size: 13px; }
+.footer-bottom .brand { width: max-content; }
+.footer-bottom p { margin: 0; line-height: 1.65; }
+.footer-bottom small { color: var(--muted); font-size: 11px; }
+.footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 22px; }
+.footer-bottom nav a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+.footer-bottom nav a:hover { color: var(--white); }
+body.light .site-footer { background: radial-gradient(ellipse at 78% 37%, rgba(124, 58, 237, .14), transparent 36%), linear-gradient(145deg, #f1edff, #e8e8f8 72%); border-color: rgba(80, 61, 130, .2); }
+body.light .footer-heading h2 { color: #211a36; }
+body.light .footer-heading h2 em { color: #6748b7; }
+body.light .footer-bottom { border-color: rgba(34, 27, 54, .16); }
+body.light .footer-bottom nav a:hover { color: #211a36; }
+@keyframes footer-orbit { to { transform: rotate(360deg); } }
+@keyframes footer-pulse { 0%,100% { transform: scale(.92) rotate(-8deg); opacity: .8; } 50% { transform: scale(1.08) rotate(8deg); opacity: 1; } }
+@keyframes footer-float { 0%,100% { transform: translate3d(0,0,0) scale(.85); } 50% { transform: translate3d(8px,-13px,0) scale(1.1); } }
+@keyframes footer-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  .site-footer { width: calc(100% - 32px); margin-top: 45px; padding: 42px 22px 22px; border-radius: 25px 25px 0 0; }
+  .footer-scene { top: -25px; right: -115px; width: 350px; opacity: .75; }
+  .footer-main { min-height: 0; align-items: flex-start; flex-direction: column; gap: 26px; padding-bottom: 36px; }
+  .footer-heading { position: relative; z-index: 1; }
+  .footer-heading { max-width: 100%; }
+  .footer-heading h2 { font-size: clamp(48px, 10vw, 72px); }
+  .footer-note { max-width: 340px; margin-top: 20px; }
+  .footer-cta { padding: 13px 15px 13px 19px; }
+  .footer-cta b { width: 34px; height: 34px; }
+  .footer-ribbon { margin-bottom: 25px; }
+  .footer-bottom { grid-template-columns: auto 1fr; gap: 17px; }
+  .footer-bottom nav { grid-column: 1 / -1; justify-content: flex-start; gap: 12px 19px; }
+}
+@media (max-width: 420px) {
+  .footer-heading h2 { font-size: clamp(40px, 10.5vw, 54px); }
+  .footer-scene { right: -160px; opacity: .55; }
+  .footer-bottom { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-orbit, .footer-star, .footer-spark, .footer-ribbon > div { animation: none !important; }
+  .footer-cta, .footer-cta b { transition: none; }
 }
